@@ -1,0 +1,146 @@
+---
+import Wordmark from './Wordmark.astro';
+import { nav, site, contactLink } from '../config/site';
+
+const year = new Date().getFullYear();
+const contact = contactLink();
+---
+
+<footer class="footer" data-snap>
+  <div class="container">
+    <div class="footer__top">
+      <a href="#topo" class="footer__brand">
+        <Wordmark size="lg" />
+        <span class="visually-hidden">, voltar ao início</span>
+      </a>
+      <p class="footer__tagline italic">{site.tagline}</p>
+    </div>
+
+    <div class="footer__cols">
+      <nav aria-label="Rodapé">
+        <p class="kicker footer__label">Navegação</p>
+        <ul role="list">
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div>
+        <p class="kicker footer__label">Contato</p>
+        <ul role="list">
+          <li><a href={site.instagram.url} target="_blank" rel="noopener">Instagram · @{site.instagram.handle}</a></li>
+          {
+            site.whatsapp ? (
+              <li><a href={contact.href} target="_blank" rel="noopener">WhatsApp</a></li>
+            ) : (
+              <li><a href={contact.href} target="_blank" rel="noopener">Mensagem direta no Instagram</a></li>
+            )
+          }
+          {site.location && <li>{site.location}</li>}
+        </ul>
+      </div>
+
+      <div>
+        <p class="kicker footer__label">Atendimento</p>
+        <ul role="list" class="footer__plain">
+          <li>Casamentos</li>
+          <li>Festas de 15 anos</li>
+          <li>Destination weddings</li>
+          <li>Assessoria de eventos</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© {year} {site.name}. Todos os direitos reservados.</p>
+      {site.previewMode && <p>Prévia de layout. Fotografias demonstrativas: Unsplash (Licença Unsplash).</p>}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: clamp(4rem, 8vw, 7rem) 2rem;
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
+    background: var(--c-paper);
+  }
+  .footer__top {
+    display: grid;
+    gap: 1rem;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--c-line);
+  }
+  .footer__brand {
+    justify-self: start;
+  }
+  .footer__tagline {
+    font-size: 1.25rem;
+    color: var(--c-ink-soft);
+  }
+  .footer__cols {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+  .footer__label {
+    color: var(--c-muted);
+    margin-bottom: 0.9rem;
+  }
+  .footer__cols ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.1rem;
+  }
+  .footer__cols a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    transition: color 0.3s var(--ease);
+  }
+  .footer__cols a:hover {
+    color: var(--c-sage);
+  }
+  .footer__plain li {
+    padding-block: 0.45rem;
+  }
+  .footer__bottom {
+    display: grid;
+    gap: 0.4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--c-line);
+    font-size: 0.78rem;
+    color: var(--c-muted);
+  }
+  @media (min-width: 768px) {
+    .footer__top {
+      grid-template-columns: auto 1fr;
+      align-items: end;
+      gap: 2rem;
+    }
+    .footer__tagline {
+      justify-self: end;
+    }
+    .footer__cols {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .footer__bottom {
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .footer__cols {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 1.25rem;
+    }
+    .footer__cols > div:last-child {
+      grid-column: 1 / -1;
+    }
+    .footer__plain {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer__plain li {
+      padding-block: 0.2rem;
+    }
+  }
+</style>

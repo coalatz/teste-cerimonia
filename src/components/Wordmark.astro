@@ -1,0 +1,47 @@
+---
+interface Props {
+  size?: 'sm' | 'lg';
+}
+const { size = 'sm' } = Astro.props;
+---
+
+<span class:list={['wordmark', `wordmark--${size}`]}>
+  <span class="wordmark__sg">SG</span>
+  <span class="wordmark__rule" aria-hidden="true"></span>
+  <span class="wordmark__ev">Eventos</span>
+</span>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .wordmark__sg {
+    font-family: var(--f-serif);
+    font-size: 1.55em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .wordmark__rule {
+    width: 1px;
+    height: 1.4em;
+    background: currentColor;
+    opacity: 0.6;
+  }
+  .wordmark__ev {
+    font-family: var(--f-sans);
+    font-size: 0.66em;
+    font-weight: 500;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+  }
+  .wordmark--sm {
+    font-size: 1rem;
+  }
+  .wordmark--lg {
+    font-size: clamp(1.6rem, 1rem + 3vw, 3rem);
+  }
+</style>

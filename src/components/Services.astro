@@ -1,0 +1,193 @@
+---
+import Photo from './Photo.astro';
+import { services } from '../data/content';
+---
+
+<section class="services" id="experiencias" aria-labelledby="services-title">
+  <header class="container services__head" data-reveal data-snap>
+    <p class="kicker">Experiências</p>
+    <h2 class="title services__title" id="services-title">
+      Celebrações <span class="italic">pensadas</span> em cada detalhe
+    </h2>
+  </header>
+
+  {
+    services.map((service, i) => (
+      <article data-snap class:list={['container', 'story', { 'story--flip': i % 2 === 1 }]} id={service.id} aria-labelledby={`${service.id}-title`}>
+        <div class="story__main fit" data-reveal>
+          <Photo photo={service.main} sizes="(min-width: 960px) 60vw, 100vw" widths={[640, 960, 1280, 1600]} class="story__main-frame" />
+        </div>
+        <div class="story__detail fit" data-reveal style="--delay: .15s">
+          <Photo photo={service.detail} ratio="3 / 4" sizes="(min-width: 960px) 22vw, 44vw" widths={[360, 540, 720]} />
+        </div>
+        <div class="story__text" data-reveal style="--delay: .2s">
+          <p class="story__meta">
+            <span class="story__index">{service.index}</span>
+            <span class="kicker">{service.label}</span>
+          </p>
+          <h3 class="title story__title" id={`${service.id}-title`}>{service.title}</h3>
+          <p class="italic story__accent">{service.accent}</p>
+          <p class="prose">{service.text}</p>
+          <a class="link-line" href="#portfolio" data-filter={service.filter}>
+            {service.cta}
+          </a>
+        </div>
+      </article>
+    ))
+  }
+</section>
+
+<style>
+  .services {
+    padding-block: var(--space-section);
+    display: grid;
+    gap: clamp(3.5rem, 2rem + 4vw, 6rem);
+    overflow: hidden;
+  }
+  .services__head {
+    text-align: center;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: center;
+    color: var(--c-ink);
+  }
+  .services__head .kicker {
+    color: var(--c-muted);
+  }
+  .services__title {
+    font-size: var(--fs-h2);
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+
+  .story {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(0.75rem, 2vw, 2rem);
+    align-items: start;
+  }
+  .story__main {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    --r: 1.25;
+    --max-h: 42svh;
+  }
+  .story :global(.story__main-frame) {
+    aspect-ratio: 4 / 5;
+  }
+  .story__detail {
+    grid-column: 7 / -1;
+    grid-row: 2;
+    margin-top: -38%;
+    position: relative;
+    border: clamp(6px, 1.2vw, 12px) solid var(--c-paper);
+    --r: 1.333;
+    --max-h: 24svh;
+  }
+  .story--flip .story__detail {
+    grid-column: 1 / 7;
+  }
+  .story__text {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 2.25rem;
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    align-content: start;
+  }
+  .story__meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--c-muted);
+  }
+  .story__index {
+    font-family: var(--f-serif);
+    font-size: 1.1rem;
+    color: var(--c-ink);
+    padding-right: 1rem;
+    border-right: 1px solid var(--c-line);
+  }
+  .story__title {
+    font-size: var(--fs-h3);
+    margin-top: 0.5rem;
+  }
+  .story__accent {
+    font-size: var(--fs-lead);
+    color: var(--c-sage);
+    margin-top: -0.4rem;
+    line-height: 1.2;
+  }
+
+  @media (min-width: 640px) {
+    .story__main {
+      --r: 0.6667;
+    }
+    .story__detail {
+      grid-column: 8 / 12;
+      margin-right: 0;
+      border-right: clamp(6px, 1.2vw, 12px) solid var(--c-paper);
+    }
+    .story--flip .story__detail {
+      grid-column: 2 / 6;
+      margin-left: 0;
+      border-left: clamp(6px, 1.2vw, 12px) solid var(--c-paper);
+    }
+    .story__text {
+      grid-column: 2 / 12;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .story {
+      grid-template-rows: auto auto;
+    }
+    .story__main {
+      grid-column: 1 / 9;
+      grid-row: 1 / 3;
+      margin-inline: 0;
+    }
+    .story__main {
+      --r: 0.75;
+      --max-h: 70svh;
+    }
+    .story__detail {
+      --max-h: 36svh;
+    }
+    .story__detail {
+      grid-column: 7 / 10;
+      grid-row: 2;
+      margin-top: 0;
+      margin-bottom: -18%;
+      align-self: end;
+      z-index: 1;
+    }
+    .story__text {
+      grid-column: 10 / 13;
+      grid-row: 1;
+      margin-top: clamp(1rem, 6vw, 6rem);
+      padding-left: clamp(0rem, 1vw, 1rem);
+    }
+    .story--flip .story__main {
+      grid-column: 5 / 13;
+    }
+    .story--flip .story__detail {
+      grid-column: 4 / 7;
+    }
+    .story--flip .story__text {
+      grid-column: 1 / 4;
+      padding-left: 0;
+    }
+  }
+
+  .story__text {
+    margin-top: 1.5rem;
+    gap: 0.75rem;
+  }
+  @media (min-width: 960px) {
+    .story__text {
+      margin-top: clamp(1rem, 4vw, 4rem);
+    }
+  }
+</style>

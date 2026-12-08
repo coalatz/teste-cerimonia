@@ -1,0 +1,40 @@
+---
+import { Picture } from 'astro:assets';
+import type { Photo as PhotoData } from '../data/photos';
+
+interface Props {
+  photo: PhotoData;
+  sizes: string;
+  widths?: number[];
+  ratio?: string;
+  eager?: boolean;
+  class?: string;
+  mono?: boolean;
+}
+
+const { photo, sizes, widths = [480, 768, 1080, 1440], ratio, eager = false, class: className, mono = false } = Astro.props;
+const usable = widths.filter((w) => w <= photo.src.width);
+if (!usable.length) usable.push(photo.src.width);
+---
+
+<div class:list={['frame', className, { 'frame--mono': mono }]} style={ratio ? `aspect-ratio: ${ratio}` : undefined}>
+  <Picture
+    src={photo.src}
+    alt={photo.alt}
+    widths={usable}
+    sizes={sizes}
+    formats={['avif', 'webp']}
+    fallbackFormat="jpg"
+    quality={70}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding={eager ? 'sync' : 'async'}
+    fetchpriority={eager ? 'high' : undefined}
+    style={photo.position ? `object-position: ${photo.position}` : undefined}
+  />
+</div>
+
+<style>
+  .frame--mono :global(img) {
+    filter: grayscale(1) contrast(1.05);
+  }
+</style>

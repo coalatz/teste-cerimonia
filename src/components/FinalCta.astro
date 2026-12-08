@@ -1,0 +1,111 @@
+---
+import Photo from './Photo.astro';
+import { photos } from '../data/photos';
+import { contactLink } from '../config/site';
+
+const contact = contactLink();
+---
+
+<section class="closing" id="contato" data-snap aria-labelledby="closing-title">
+  <Photo photo={photos.finalCta} sizes="100vw" widths={[640, 960, 1280, 1920, 2400]} class="closing__media" />
+  <div class="closing__veil" aria-hidden="true"></div>
+
+  <div class="closing__content container" data-reveal>
+    <p class="kicker">Contato</p>
+    <h2 class="closing__title" id="closing-title">
+      <span class="italic closing__intro">Vamos transformar</span>
+      <span class="title">seu próximo evento em uma experiência inesquecível?</span>
+    </h2>
+    <p class="closing__text">Conte um pouco sobre o que você está planejando. Será um prazer conhecer sua ideia.</p>
+    <a class="closing__cta" href={contact.href} target="_blank" rel="noopener">
+      <span>Fale com a SG Eventos</span>
+      <svg width="22" height="10" viewBox="0 0 22 10" fill="none" aria-hidden="true"><path d="M0 5h21m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1" /></svg>
+      <span class="visually-hidden">(abre em nova aba)</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .closing {
+    position: relative;
+    isolation: isolate;
+    min-height: max(92svh, 36rem);
+    display: grid;
+    align-items: center;
+    color: var(--c-paper);
+    overflow: hidden;
+  }
+  .closing :global(.closing__media) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .closing__veil {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse at center, rgb(24 22 19 / 0.5), rgb(24 22 19 / 0.28) 70%), var(--c-overlay);
+    mix-blend-mode: multiply;
+  }
+  .closing__content {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 1.6rem;
+    padding-block: 6rem;
+  }
+  .closing__title {
+    display: grid;
+    gap: 0.4em;
+    font-weight: 400;
+    font-size: var(--fs-h2);
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+  .closing__intro {
+    font-size: 0.8em;
+    line-height: 1;
+  }
+  .closing__title .title {
+    font-size: 0.7em;
+    line-height: 1.1;
+  }
+  .closing__text {
+    max-width: 28rem;
+    font-family: var(--f-serif);
+    font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem);
+    line-height: 1.45;
+  }
+  .closing__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 52px;
+    margin-top: 0.5rem;
+    padding: 0.85rem 2rem 0.85rem 2.2rem;
+    background: var(--c-paper);
+    color: var(--c-ink);
+    border: 1px solid var(--c-paper);
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.3rem;
+    line-height: 1.2;
+    transition:
+      background-color 0.5s var(--ease),
+      color 0.5s var(--ease);
+  }
+  .closing__cta svg {
+    transition: transform 0.5s var(--ease);
+  }
+  .closing__cta:hover {
+    background: transparent;
+    color: var(--c-paper);
+  }
+  .closing__cta:hover svg {
+    transform: translateX(6px);
+  }
+  .closing__cta:active {
+    transform: translateY(1px);
+  }
+</style>

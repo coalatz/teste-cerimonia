@@ -1,0 +1,129 @@
+---
+import Photo from './Photo.astro';
+import { photos } from '../data/photos';
+import { testimonials, type Testimonial } from '../data/content';
+import { site } from '../config/site';
+
+const isDemo = testimonials.length === 0;
+const placeholder: Testimonial = {
+  quote: 'Espaço reservado para o depoimento de um casal ou de uma família atendida pela SG Eventos.',
+  author: 'Nome do cliente',
+  event: 'Tipo de evento',
+};
+const list = isDemo ? [placeholder] : testimonials;
+const show = !isDemo || site.previewMode;
+---
+
+{
+  show && (
+    <section class="voices" data-snap aria-labelledby="voices-title">
+      <div class="container voices__grid">
+        <div class="voices__media fit" data-reveal>
+          <Photo photo={photos.testimonials} ratio="3 / 4" sizes="(min-width: 960px) 30vw, 60vw" widths={[480, 720, 1000]} />
+        </div>
+
+        <div class="voices__body">
+          <p class="kicker voices__kicker" data-reveal>
+            Depoimentos
+          </p>
+          <h2 class="visually-hidden" id="voices-title">
+            Depoimentos de clientes
+          </h2>
+
+          {list.map((t) => (
+            <figure class="voice" data-reveal style="--delay: .1s">
+              <span class="voice__mark" aria-hidden="true">
+                “
+              </span>
+              <blockquote class="voice__quote">
+                <p>{t.quote}</p>
+              </blockquote>
+              <figcaption class="voice__by">
+                <span class="kicker">{t.author}</span>
+                <span class="italic">{t.event}</span>
+              </figcaption>
+            </figure>
+          ))}
+
+          {isDemo && (
+            <p class="demo-note voices__note" data-reveal>
+              Conteúdo demonstrativo — aguardando depoimentos reais autorizados
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .voices {
+    background: var(--c-ink);
+    color: var(--c-paper);
+    padding-block: var(--space-section);
+    overflow: hidden;
+  }
+  .voices__grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .voices__media {
+    width: min(100%, 22rem);
+    justify-self: center;
+    --r: 1.333;
+    --max-h: 34svh;
+  }
+  .voices__kicker {
+    color: rgb(246 242 236 / 0.6);
+  }
+  .voice {
+    margin-top: 1.5rem;
+    position: relative;
+  }
+  .voice__mark {
+    display: block;
+    font-family: var(--f-serif);
+    font-size: clamp(5rem, 4rem + 5vw, 8rem);
+    line-height: 0.6;
+    color: var(--c-blush);
+    height: 0.45em;
+  }
+  .voice__quote {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: clamp(1.7rem, 1.2rem + 2.2vw, 3rem);
+    line-height: 1.22;
+    max-width: 24ch;
+    text-wrap: pretty;
+  }
+  .voice__by {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+  }
+  .voice__by .italic {
+    font-size: 1.15rem;
+    color: rgb(246 242 236 / 0.7);
+  }
+  .voices__note {
+    margin-top: 2.5rem;
+    color: rgb(246 242 236 / 0.55);
+  }
+
+  @media (min-width: 960px) {
+    .voices__grid {
+      grid-template-columns: 4fr 7fr;
+    }
+    .voices__media {
+      width: auto;
+      justify-self: stretch;
+      --max-h: 72svh;
+    }
+    .voices__body {
+      padding-left: clamp(1rem, 4vw, 5rem);
+    }
+  }
+</style>

@@ -1,0 +1,399 @@
+---
+import { getImage } from 'astro:assets';
+import Photo from './Photo.astro';
+import { portfolio, categories } from '../data/portfolio';
+import { site } from '../config/site';
+
+const sizePattern = ['tall', 'feature', 'wide', 'wide', 'tall', 'wide', 'wide', 'tall', 'feature', 'tall', 'tall', 'wide', 'wide', 'tall', 'tall', 'feature', 'tall', 'tall'] as const;
+
+const initialCount = 10;
+const labelOf = (id: string) => categories.find((c) => c.id === id)?.label ?? id;
+
+const items = await Promise.all(
+  portfolio.map(async (item, i) => {
+    const size = sizePattern[i % sizePattern.length];
+    const [medium, large] = await Promise.all(
+      [960, 1800].map((w) => getImage({ src: item.src, width: Math.min(w, item.src.width), format: 'webp', quality: 74 })),
+    );
+    return { ...item, size, medium, large };
+  }),
+);
+
+const sizesBySize = {
+  feature: '(min-width: 1440px) 680px, (min-width: 640px) 50vw, 100vw',
+  tall: '(min-width: 1440px) 340px, (min-width: 640px) 25vw, 50vw',
+  wide: '(min-width: 1440px) 340px, (min-width: 640px) 25vw, 50vw',
+};
+---
+
+<section class="portfolio" id="portfolio" data-snap aria-labelledby="portfolio-title">
+  <div class="container">
+    <header class="portfolio__head">
+      <div data-reveal>
+        <p class="kicker portfolio__kicker">Portfólio</p>
+        <h2 class="title portfolio__title" id="portfolio-title">
+          Uma seleção <span class="italic">de</span> celebrações
+        </h2>
+        {site.previewMode && <p class="demo-note">Imagens demonstrativas — serão substituídas pelos registros da SG Eventos</p>}
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar portfólio por categoria" data-reveal style="--delay: .1s">
+        {
+          categories.map((cat) => (
+            <button type="button" class="filters__btn" data-filter-btn={cat.id} aria-pressed={cat.id === 'todos' ? 'true' : 'false'}>
+              {cat.label}
+            </button>
+          ))
+        }
+      </div>
+    </header>
+
+    <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+
+    <ul role="list" class="mosaic" data-mosaic>
+      {
+        items.map((item, i) => (
+          <li class:list={['mosaic__item', `mosaic__item--${item.size}`]} data-categories={item.categories.join(' ')} data-extra={i >= initialCount ? '' : undefined}>
+            <a
+              class="mosaic__link"
+              href={item.large.src}
+              data-lightbox-index={i}
+              data-full={item.large.src}
+              data-srcset={`${item.medium.src} ${item.medium.attributes.width}w, ${item.large.src} ${item.large.attributes.width}w`}
+              data-caption={item.caption}
+              data-alt={item.alt}
+              aria-label={`Ampliar foto: ${item.caption}`}
+            >
+              <Photo photo={item} sizes={sizesBySize[item.size]} widths={[400, 640, 900, 1200]} mono={item.tone === 'mono'} />
+              <span class="mosaic__caption" aria-hidden="true">
+                <span class="kicker">{labelOf(item.categories[0])}</span>
+                <span class="italic">{item.caption}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="more">
+      <button type="button" class="more__btn" data-more aria-expanded="false">
+        Ver mais celebrações
+        <span class="more__count">{items.length - initialCount} fotos</span>
+      </button>
+    </div>
+  </div>
+
+  <dialog class="lightbox" aria-label="Visualização ampliada" data-lightbox>
+    <div class="lightbox__bar">
+      <p class="lightbox__count kicker" data-lightbox-count></p>
+      <button type="button" class="lightbox__btn lightbox__close" data-lightbox-close>Fechar <span aria-hidden="true">×</span></button>
+    </div>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" alt="" data-lightbox-img decoding="async" />
+      <figcaption class="lightbox__caption italic" data-lightbox-caption></figcaption>
+    </figure>
+    <button type="button" class="lightbox__btn lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="Foto anterior">
+      <svg width="28" height="12" viewBox="0 0 28 12" fill="none" aria-hidden="true"><path d="M27 6H1m5-5L1 6l5 5" stroke="currentColor" /></svg>
+    </button>
+    <button type="button" class="lightbox__btn lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="Próxima foto">
+      <svg width="28" height="12" viewBox="0 0 28 12" fill="none" aria-hidden="true"><path d="M1 6h26m-5-5 5 5-5 5" stroke="currentColor" /></svg>
+    </button>
+  </dialog>
+</section>
+
+<style>
+  .portfolio {
+    padding-block: var(--space-section);
+    background: var(--c-sand);
+  }
+  .portfolio > .container {
+    container-type: inline-size;
+  }
+  .portfolio__head {
+    display: grid;
+    gap: 2.25rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .portfolio__kicker {
+    color: var(--c-muted);
+    margin-bottom: 1rem;
+  }
+  .portfolio__title {
+    font-size: var(--fs-h2);
+    max-width: 18ch;
+    margin-bottom: 1.25rem;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+  .filters__btn {
+    position: relative;
+    min-height: 44px;
+    font-size: var(--fs-kicker);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--c-muted);
+    transition: color 0.4s var(--ease);
+  }
+  .filters__btn::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.6rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease);
+  }
+  .filters__btn:hover,
+  .filters__btn[aria-pressed='true'] {
+    color: var(--c-ink);
+  }
+  .filters__btn[aria-pressed='true']::after {
+    transform: scaleX(1);
+  }
+
+  .mosaic {
+    --cols: 2;
+    --unit: 1;
+    --gap: 0.5rem;
+    --row: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols) * var(--unit) * 0.72);
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-auto-rows: var(--row);
+    grid-auto-flow: dense;
+    gap: var(--gap);
+  }
+  @supports not (width: 1cqi) {
+    .mosaic {
+      --row: 34vw;
+    }
+  }
+  .mosaic__item {
+    grid-column: span var(--unit);
+    grid-row: span 1;
+    transition: opacity 0.5s var(--ease);
+  }
+  .mosaic__item--tall {
+    grid-row: span 2;
+  }
+  .mosaic__item--feature {
+    grid-column: span calc(var(--unit) * 2);
+    grid-row: span 2;
+  }
+  :global(.js) .mosaic:not(.is-open) .mosaic__item[data-extra] {
+    display: none;
+  }
+  .more {
+    display: none;
+    justify-content: center;
+    margin-top: clamp(1.75rem, 4vw, 3rem);
+  }
+  :global(.js) .more {
+    display: flex;
+  }
+  .more[hidden] {
+    display: none !important;
+  }
+  .more__btn {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    min-height: 48px;
+    padding: 0.7rem 0;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.3rem;
+    border-bottom: 1px solid currentColor;
+    transition: color 0.4s var(--ease);
+  }
+  .more__btn:hover {
+    color: var(--c-sage);
+  }
+  .more__count {
+    font-family: var(--f-sans);
+    font-style: normal;
+    font-size: var(--fs-kicker);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+  .mosaic__item[hidden] {
+    display: none;
+  }
+  .mosaic__item.is-entering {
+    opacity: 0;
+  }
+  .mosaic__link {
+    position: relative;
+    display: block;
+    height: 100%;
+  }
+  .mosaic__link :global(.frame) {
+    height: 100%;
+  }
+  .mosaic__caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: grid;
+    gap: 0.2rem;
+    padding: 2.5rem 1.1rem 1rem;
+    color: var(--c-paper);
+    background: linear-gradient(0deg, rgb(24 22 19 / 0.55), transparent);
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--ease);
+    pointer-events: none;
+  }
+  .mosaic__caption .italic {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+  @media (hover: hover) {
+    .mosaic__link:hover .mosaic__caption,
+    .mosaic__link:focus-visible .mosaic__caption {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .mosaic__link:focus-visible {
+    outline-offset: -6px;
+    outline-color: var(--c-paper);
+  }
+
+  @media (min-width: 640px) {
+    .mosaic {
+      --cols: 8;
+      --unit: 2;
+      --gap: clamp(0.75rem, 1.4vw, 1.5rem);
+    }
+  }
+  @media (min-width: 960px) {
+    .portfolio__head {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+    .mosaic {
+      --cols: 12;
+      --unit: 3;
+    }
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #151311;
+    color: var(--c-paper);
+    display: none;
+    grid-template-rows: auto 1fr;
+    opacity: 0;
+    transition:
+      opacity 0.4s var(--ease),
+      display 0.4s allow-discrete,
+      overlay 0.4s allow-discrete;
+    touch-action: pan-y;
+  }
+  .lightbox[open] {
+    display: grid;
+    opacity: 1;
+  }
+  @starting-style {
+    .lightbox[open] {
+      opacity: 0;
+    }
+  }
+  .lightbox::backdrop {
+    background: transparent;
+  }
+  .lightbox__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem var(--gutter);
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+  .lightbox__count {
+    color: rgb(246 242 236 / 0.7);
+  }
+  .lightbox__btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-size: var(--fs-kicker);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    transition: opacity 0.3s;
+  }
+  .lightbox__close span {
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+  .lightbox__figure {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 0 var(--gutter) max(4.5rem, calc(env(safe-area-inset-bottom) + 4rem));
+  }
+  .lightbox__img {
+    min-height: 0;
+    max-height: calc(100dvh - 12rem);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    align-self: center;
+    transition: opacity 0.35s var(--ease);
+  }
+  .lightbox__img.is-loading {
+    opacity: 0;
+  }
+  .lightbox__caption {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+  .lightbox__nav {
+    position: absolute;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    width: 56px;
+    height: 56px;
+  }
+  .lightbox__nav--prev {
+    left: var(--gutter);
+  }
+  .lightbox__nav--next {
+    right: var(--gutter);
+  }
+  .lightbox__btn:hover {
+    opacity: 0.65;
+  }
+  @media (min-width: 960px) {
+    .lightbox__figure {
+      padding-inline: 7rem;
+      padding-bottom: 2rem;
+    }
+    .lightbox__nav {
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+    }
+  }
+</style>

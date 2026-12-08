@@ -1,0 +1,99 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/cormorant-garamond-latin-600-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('../assets/fonts/jost-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Serif Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 86%;
+  ascent-override: 105%;
+  descent-override: 32%;
+}
+@font-face {
+  font-family: 'Sans Fallback';
+  src: local('Arial'), local('Helvetica');
+  size-adjust: 98%;
+  ascent-override: 104%;
+  descent-override: 30%;
+}
+
+:root {
+  /* Paleta provisória — substituir pelas cores oficiais da SG Eventos */
+  --c-paper: #f6f2ec;
+  --c-sand: #ece6dd;
+  --c-ink: #262320;
+  --c-ink-soft: #5c554d;
+  --c-muted: #6f655b;
+  --c-sage: #6d7562;
+  --c-blush: #d9c0b1;
+  --c-line: rgb(38 35 32 / 0.16);
+  --c-line-light: rgb(246 242 236 / 0.3);
+  --c-overlay: rgb(24 22 19 / 0.42);
+
+  --f-serif: 'Cormorant Garamond', 'Serif Fallback', Georgia, serif;
+  --f-sans: 'Jost', 'Sans Fallback', system-ui, sans-serif;
+
+  --fs-kicker: 0.72rem;
+  --fs-small: 0.84rem;
+  --fs-body: 1rem;
+  --fs-lead: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
+  --fs-h3: clamp(1.9rem, 1.4rem + 2vw, 3rem);
+  --fs-h2: clamp(2.2rem, 1.5rem + 3.2vw, 4.4rem);
+  --fs-display: clamp(2.3rem, 1.3rem + 4.6vw, 5.4rem);
+
+  --track-caps: 0.24em;
+  --track-title: 0.04em;
+
+  --space-section: clamp(3.5rem, 2.5rem + 3.5vw, 6rem);
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
+  --max: 1440px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 0.9s;
+  --header-h: 4.5rem;
+}
