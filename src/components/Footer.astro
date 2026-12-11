@@ -27,14 +27,7 @@ const contact = contactLink();
       <div>
         <p class="kicker footer__label">Contato</p>
         <ul role="list">
-          <li><a href={site.instagram.url} target="_blank" rel="noopener">Instagram · @{site.instagram.handle}</a></li>
-          {
-            site.whatsapp ? (
-              <li><a href={contact.href} target="_blank" rel="noopener">WhatsApp</a></li>
-            ) : (
-              <li><a href={contact.href} target="_blank" rel="noopener">Mensagem direta no Instagram</a></li>
-            )
-          }
+          <li><a href={contact.href} target="_blank" rel="noopener">WhatsApp</a></li>
           {site.location && <li>{site.location}</li>}
         </ul>
       </div>

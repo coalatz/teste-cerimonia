@@ -25,7 +25,6 @@ const jsonLd = {
   description: site.description,
   url: canonical.href,
   image: ogUrl.href,
-  sameAs: [site.instagram.url],
   ...(site.location ? { areaServed: site.location } : {}),
 };
 ---

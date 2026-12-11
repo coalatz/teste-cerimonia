@@ -6,9 +6,9 @@ const { size = 'sm' } = Astro.props;
 ---
 
 <span class:list={['wordmark', `wordmark--${size}`]}>
-  <span class="wordmark__sg">SG</span>
+  <span class="wordmark__name">Aurora</span>
   <span class="wordmark__rule" aria-hidden="true"></span>
-  <span class="wordmark__ev">Eventos</span>
+  <span class="wordmark__kind">Cerimonial</span>
 </span>
 
 <style>
@@ -19,7 +19,7 @@ const { size = 'sm' } = Astro.props;
     line-height: 1;
     white-space: nowrap;
   }
-  .wordmark__sg {
+  .wordmark__name {
     font-family: var(--f-serif);
     font-size: 1.55em;
     font-weight: 600;
@@ -31,7 +31,7 @@ const { size = 'sm' } = Astro.props;
     background: currentColor;
     opacity: 0.6;
   }
-  .wordmark__ev {
+  .wordmark__kind {
     font-family: var(--f-sans);
     font-size: 0.66em;
     font-weight: 500;

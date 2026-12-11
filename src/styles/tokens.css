@@ -63,7 +63,7 @@
 }
 
 :root {
-  /* Paleta provisória — substituir pelas cores oficiais da SG Eventos */
+  /* Paleta provisória — ajustar para a identidade de cada cliente */
   --c-paper: #f6f2ec;
   --c-sand: #ece6dd;
   --c-ink: #262320;

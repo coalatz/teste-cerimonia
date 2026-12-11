@@ -1,8 +1,7 @@
 # Créditos das imagens demonstrativas
 
 Todas as fotografias em `src/assets/photos/` são **demonstrativas**, obtidas na Unsplash
-(Licença Unsplash — uso livre, inclusive comercial). **Não são trabalhos da SG Eventos**
-e devem ser substituídas pelos registros autorais da empresa antes da publicação.
+(Licença Unsplash — uso livre, inclusive comercial). Devem ser substituídas pelas fotos de cada cliente antes da publicação.
 
 | Arquivo | Origem (images.unsplash.com) |
 |---|---|

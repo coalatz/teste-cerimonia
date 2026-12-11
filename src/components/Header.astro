@@ -1,5 +1,5 @@
 ---
-import { nav, site, contactLink } from '../config/site';
+import { nav, contactLink } from '../config/site';
 import Wordmark from './Wordmark.astro';
 
 const contact = contactLink();
@@ -53,8 +53,7 @@ const contact = contactLink();
     </ol>
   </nav>
   <div class="menu__foot">
-    <a class="link-line" href={contact.href} target="_blank" rel="noopener">Fale com a SG Eventos via {contact.channel}</a>
-    <a class="link-line" href={site.instagram.url} target="_blank" rel="noopener">@{site.instagram.handle}</a>
+    <a class="link-line" href={contact.href} target="_blank" rel="noopener">Fale conosco via {contact.channel}</a>
   </div>
 </dialog>
 
